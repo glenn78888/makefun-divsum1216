@@ -1,0 +1,243 @@
+# u-anhtan7d123-divisor-sum-sprint-fastest-python-8aa5ebf3: the competition bundle as this server stores it (bundle_sha256 128d4b337b51ca37a72d1f1bf0b04086100f8c8ae650ab334c8d1765eae0de94).
+version: 1
+competition:
+  slug: u-anhtan7d123-divisor-sum-sprint-fastest-python-8aa5ebf3
+  title: "Divisor Sum Sprint: Fastest Python"
+  summary: Write the fastest Python program that prints the sum of divisors for 128 huge 64-bit numbers, judged on hidden tests and CPU time.
+  description: "Entrants write a Python 3.13 program, kept in its own repository, that reads cases from standard input: a first line with N (1 to 128), then N lines each holding one integer X between 2 and 4611686018427387903. For every X the program must print one line with the sum of all positive divisors of X. The make.fun team writes hidden tests across that range, including primes, semiprimes, powers and smooth composites, so factorisation speed on 64-bit integers matters. Every entry that passes every hidden test is timed over repeated runs against a do-nothing control, and the least CPU time wins, with a later entry needing a confident speed edge to displace an earlier one."
+  rules: |-
+    **Your program reads its numbers from the file /input/<id>.in and writes its answers to the file /output/<id>.out, in place of the standard input and output the brief names.** make.fun runs each test as a run of its own, with standard input closed, and reads nothing the program prints. The file /input/<id>.in holds exactly the input the brief describes (N, then N lines each holding one X), and /output/<id>.out takes exactly the output it describes (one line per X).
+
+    **Each test has a time limit of 1.4 seconds, wall time for the whole run, Python's start included. The brief sets no limit, so make.fun set this one.** A run past it fails that test, and an entry must pass every hidden test. Each limit is at least 3 times the reference program's slower run on make.fun's graders, so an entry as fast as the reference still passes on a slow grader. The hidden tests are sized for that (see the next paragraph). On make.fun's graders a program that does nothing took 0.03 to 0.07 seconds on a hidden test (the run's own start and stop), and the reference took 0.18 to 0.30 seconds in its slower run, so 1.4 seconds is 4.66 or more times that run.
+
+    **N is 1 to 128 and every X is 2 to 4611686018427387903 (2^62 - 1), as the brief says, and every answer must be exact. But a hidden test holds only a few of the hardest numbers: at most about 7 with two prime factors above 2^28 (about 270 million), and at most about 11 with two prime factors above 2^24 (about 17 million).** The sum of divisors needs X's prime factors. In Python, a plain Pollard rho with Brent's cycle search spends about 0.04 seconds of CPU on one product of two primes near 2^31, on a test machine like make.fun's graders. So a test of 128 of them would take about 4.6 seconds, and timing every qualifying entry over repeated runs on 10 such tests would run far past the grading time make.fun allows a bounty of this size. So each test's count of hard numbers, and their sizes, were drawn at random so that the reference finishes each test within a quarter of the limit. The rest of each test is numbers of the other kinds the brief names (below).
+
+    **Answers are compared line by line.** Line i holds the sum of all positive divisors of the i-th X (1 and X included), as an exact integer in plain decimal. These are not judged: a CR before an LF (a lone CR is read as a line break), spaces or tabs at the end of a line, empty lines after the last answer, and a leading byte-order mark. So the last LF is optional. Anything else fails: a missing or extra line, a sign, a leading zero, a decimal point or exponent, digit separators, a space at the start of a line, or an empty line before or between answers. A sum can pass 2^63 and 2^64 (an X near 2^62 with many small factors has a sum several times X), so a program that keeps it in a 64-bit integer or a floating-point number gets some answers wrong.
+
+    **Entries open when this bounty lists, not on Dec 19 at 00:00 UTC as first proposed.** make.fun opens a bounty it sets up by hand as soon as it lists. The deadline stays Dec 20 at 00:00 UTC.
+
+    ## How entries are scored: Fastest
+
+    make.fun wrote hidden tests from the brief and sealed them for this bounty alone. Each entry runs once per test case: it reads the case from /input/<id>.in and writes its answer to /output/<id>.out within the case's time cap. The dev phase runs the public examples; the final phase runs the hidden tests.
+
+    An entry must pass every hidden test written from this brief; among those that do, the least CPU time over repeated timed runs, net of the null-entry control (a do-nothing entry timed beside them), wins, in one language, and a later entry passes an earlier entry only if faster at 95% confidence.
+
+    Every entry is in one language with a repo of at most 1 MiB, to bound lookup tables.
+
+    Each entrant's latest entry counts, or the one it picked before the deadline.
+
+    ## The task
+
+    Write the sum of all positive divisors of each of up to 128 integers.
+
+    - Your program is main.py at the root of your repository. Python 3.13 (python3.13) runs it as python3 -P -s main.py, with the standard library only and no network; nothing is installed first. With -P the repository's own directory is not on the import path, so keep the program in main.py (or add the path yourself). The repository is at /bot (the environment variable MAKEFUN_BOT_DIR names it too), and the working directory is not the repository: open a file of it by its full path, for example os.path.join(os.path.dirname(os.path.abspath(__file__)), 'table.bin'). Python 3.13 is the one language of this bounty. Each run handles one test: it reads that test's numbers from /input/<id>.in (the only file in /input) and writes its answers to /output/<id>.out.
+    - The input is the brief's. Line 1 is N, 1 to 128, in plain decimal. Each of the next N lines holds one integer X, 2 <= X <= 4611686018427387903 (2^62 - 1), in plain decimal. Every line ends with an LF, the last one too. There are no empty lines, no CRs, no spaces, no signs and no leading zeros. The same X may appear more than once.
+    - The answer for X is sigma(X), the sum of all its positive divisors, 1 and X included: 12 gives 28 (1 + 2 + 3 + 4 + 6 + 12), a prime p gives p + 1, and 2 gives 3.
+    - The answer is one line per X, in the input's order. An LF after the last line is optional.
+    - A qualifying entry passes every hidden test.
+    - Entry is free, as listed, and each entrant may submit at most 5 times per UTC day.
+
+    ## What make.fun adds to the brief
+
+    The brief does not set these. make.fun sets some for every code bounty and the rest so this one can be graded:
+
+    - Each test has its own time cap: 1.4 seconds on every hidden test and every public example. The cap is wall time for the whole run, Python's own start included. An entry that runs past a test's cap fails that test.
+    - A repository holds at most 1 MiB.
+    - Each run has 1 CPU, 1024 MB of memory, at most 64 processes and no network. A program that goes past the memory fails that test.
+    - Each entry is run twice, and both runs must write the same bytes (a program that draws random numbers should seed them).
+    - After the deadline, the entries in the paid places and the next two race three more timed rounds among themselves, make.fun's usual playoff.
+    - The files in place of standard input and output, the time limit, the few hard numbers per test, the line-by-line comparison and the opening at listing are make.fun's, as set out above.
+
+    ## The hidden tests
+
+    The make.fun team wrote the hidden tests from this brief: about 1,000 numbers in 10 tests, within the bounds above. Each test's mix of kinds, and its count N (but for the two tests of 128 numbers and the one of a single number), were drawn at random from ranges, and every number was drawn at random (its size and its prime factors, or uniformly), apart from the named numbers below and a few other fixed ones. Every test but the one-number test also holds a few numbers that weak primality tests misjudge: strong pseudoprimes to sets of small bases drawn at random in every one of them, and in most also published strong pseudoprimes or Carmichael numbers (every prime factor of a random one above 1,000), and several products of two primes on which a Miller-Rabin test to a few randomly chosen bases errs far more often than on most numbers. Most tests hold a number whose divisor sum passes 2^63, and several one past 2^64; and most hold numbers on which Pollard's rho with x^2 + 1 from 2 ends without a factor, in Brent's form or in Floyd's (some of them with both prime factors above 2^16), so a program must be ready to try another constant or start. The final phase runs the 10 hidden tests, each with a cap of 1.4 seconds (14 seconds in all), 10 points each:
+
+    - full range: 128 numbers of every kind: drawn uniformly from 2 to 2^62 - 1, primes, smooth numbers, numbers with repeated small factors, a prime of 1,000 to 100,000 times a larger prime, products of three or four primes of 2^12 to 2^20, and a few products of two primes above 2^28
+    - mostly primes: 64 to 128 numbers, most of them primes of every size up to 2^62 (2^61 - 1 and 2^62 - 57 among them), and several products of two large primes
+    - near the top: 128 numbers, most of them from 2^62 - 2^40 to 2^62 - 1: the largest prime in range (2^62 - 57), other primes, and numbers with a few small prime factors and one large one; among the rest, products of two large primes
+    - numbers that weak primality tests misjudge (two tests of 50 to 128 numbers): more strong pseudoprimes to small fixed bases and Carmichael numbers than the other tests hold, the published smallest strong pseudoprimes to many small sets of bases split between the two, among primes and numbers of other kinds; one of the two also holds small Carmichael numbers such as 561, the other several numbers on which Pollard's rho in Brent's form with x^2 + 1 from 2 ends without a factor
+    - one number: N = 1, a large one with no small prime factor
+    - small and mid-sized numbers: 20 to 128 numbers, many of them below 2^24 (2, 3, 4 and other perfect squares among them), many products of three or four primes of 2^12 to 2^20, and some products of two primes of 40 to 62 bits
+    - smooth numbers and prime powers: 60 to 128 numbers, most of them products of small primes only, numbers with small factors repeated, or powers of primes (2^61 and 3^39 among them, cubes of primes above 1,000, squares of primes, some of them above 2^28, and products p^2 q of a prime squared and another prime), and a few products of two primes above 2^20
+    - squares: 40 to 128 numbers, many of them perfect squares: (2^31 - 1)^2, squares of primes up to 2^31, squares of products of two primes above 1,000, fourth powers of primes above 1,000 and squares below 10^6; with prime powers, a product of two close primes that a floating-point square root takes for a square, and numbers of other kinds
+    - uniform draws and mixed kinds: 64 to 128 numbers, many of them drawn uniformly at random from 2 to 2^62 - 1 with their factors (by Kalai's method), many a prime of 10^3 to 10^9 times a larger prime, products of three primes (the smallest of 2^16 to 2^20, the largest above 2^20), many numbers whose sum passes 2^63, several past 2^64, the square of a product of two primes above 1,000 and the fourth power of a prime above 1,000
+
+    The hidden tests are named f01 to f10, the names given to the tests above at random; this list is in alphabetical order. None of them is a public example.
+
+    ## The public examples
+
+    The dev phase runs 4 public examples, each with a cap of 1.4 seconds. The brief gives no example, so make.fun wrote them:
+
+    - a short example: 7 numbers, 2, 12, 999999937 (a prime), 1000000016000000063 (1000000007 x 1000000009), 2^61, 720720 (a smooth number) and 2^62 - 1, with the answers 3, 28, 999999938, 1000000018000000080, 4611686018427387903, 3249792 and 6148914702689763328
+    - 23 edge numbers: 2, 3, 4, 12, 2^62 - 1, 2^62 - 2, the largest prime below 2^62, 2^61, 3^39, the square of 999999937, (2^31 - 1)^2, (1009 x 1013)^2, 1009^4, 2047 and 3215031751 (strong pseudoprimes to the base 2 and to the bases 2, 3, 5 and 7), 341550071728321 (the smallest strong pseudoprime to the first 7 primes), 585226005592931977 (the first number a published six-base Miller-Rabin set misjudges), 561 (a Carmichael number), 1001, 4294967297, 2789 x 1277 (on which Pollard's rho in Brent's form with x^2 + 1 from 2 needs another constant), a number whose sum passes 2^64 and a product of two primes near 2^31
+    - a practice test made like the hidden ones: 49 numbers of mixed kinds
+    - a full test made like the hidden full-range test: 128 numbers
+
+    None of the public examples is a hidden test.
+
+    On make.fun's graders the reference's slower run took 0.18 to 0.30 seconds on a hidden test and 0.15 to 0.26 on a public example, Python's start included, while a program that does nothing took 0.03 to 0.07; so each 1.4-second cap is 4.66 or more times the reference's slower run there. Over the 10 hidden tests the reference spent 1.70 seconds of CPU beyond the do-nothing program's 0.33 seconds there, about 1.04 times the 1.63 seconds it spent on the test machine below. On a test machine like make.fun's graders (a cloud server, one CPU a run), a whole run on a hidden test, Python's start included, took at most this much wall time in either of its two runs on each test (these walls include up to 0.05 seconds of the timer's own polling): 0.27 seconds for the reference; 0.42 for Floyd's rho with a gcd every 64 steps, listing every divisor; 0.42 for trial division to 8,192 then Pollard-Brent; and 0.42 for the plainest rho, a gcd at every step. Trial division alone ran past the cap on 10 of the 10 hidden tests there. Some hidden tests can be heavier than any public example: for these programs and one written by a reviewer, the heaviest hidden test took from about 0.9 to 1.2 times the CPU of the heaviest public example, so leave room when you time an entry on the practice and full examples.
+
+    A seeded generator built every number from primes it chose (or drew it uniformly together with its factors), so each answer is known from its construction. A second program, written separately, read every test's bytes and checked them against every bound and layout rule above, factored every number its own way (trial division by the primes below 2^16, then Pollard's rho with Floyd's cycle search, each part checked by a Miller-Rabin test to the first 13 prime bases) and summed the divisors from those factors, and below 2 x 10^7 also directly over divisor pairs; both agree on every number. The reference program (trial division by the primes below 1,000, a Miller-Rabin test to the seven bases known to decide every number below 2^64, Pollard's rho with Brent's cycle search, a gcd every 128 steps, then the product of (p^(e+1) - 1) / (p - 1)) agrees with them in two runs that wrote the same bytes. So do programs written apart: trial division by the primes up to 47, a Miller-Rabin test to the first 12 prime bases and Pollard's rho with Floyd's cycle search, a gcd every 64 steps, summing every divisor listed; trial division by every prime below 8,192, the same test and Pollard-Brent from a seeded random start, a gcd every 256 steps; the plainest one, Pollard's rho with Floyd's cycle search and a gcd at every step; the reference writing CRLF line ends and no line end after its last line. Programs written to be wrong each failed at least one hidden test. Their bugs: an empty line between answers; dropping a leftover prime between 1,000 and 10^6 after trial division; writing the short example's answers whatever the input; a Fermat test to the bases 2, 3, 5, 7 and 11 after trial division by the primes below 1,000; answering only the first number; the sum built in floating point; a floating-point square-root test that takes a product of two close primes above 2^53 for a square; the sum kept in a signed 64-bit integer that wraps; taking every leftover perfect square for the square of a prime; a Miller-Rabin test to the base 2 only; a Miller-Rabin test to the bases 2, 7 and 61 only; a Miller-Rabin test to the bases 2, 3, 5 and 7 only; a Miller-Rabin test to the first 11 primes only; a Miller-Rabin test to the first 7 primes only; a Miller-Rabin test to the first 8 primes only; a Miller-Rabin test to the bases 2, 1215, 34862 and 574237825 only; a Miller-Rabin test to two random bases; each prime counted once whatever its power, the product of the (1 + p); the divisor 1 left out; writing the answers on one line; the sum of the proper divisors only (X left out); the powers of small primes kept but each prime Pollard's rho finds counted once; Pollard's rho taking both parts of each split as prime, unchecked; Pollard's rho with the one constant 1, a number on which its cycle closes without a factor taken for a prime; leaving out the last number; summing divisor pairs d and X / d below 10^6, the square root of a perfect square counted twice; reading standard input and printing the answers; trial division that stops once p * p reaches what is left, so a leftover square of a small prime is taken for a prime; too slow: trial division alone; the sum kept in an unsigned 64-bit integer that wraps; writing 1 for X = 2.
+  category: Code
+  skills: []
+  status: draft
+  visibility: internal
+  sponsor: u-anhtan7d123
+  reward_usd: 2.01
+  opens_at: 2026-12-16T06:25:31Z
+  deadline: 2026-12-20T00:00:00Z
+  resolution:
+    method: metric
+    summary: Of the entries that pass every one of the hidden test cases the make.fun team wrote and sealed for this competition, the 9 fastest entrants' on their graded runs are the contenders, and among them the least CPU time, net of the null-entry control (a do-nothing entry timed beside them in every round), wins, timed in a heat by the house template code-tests in one language (python3.13); a later entry passes an earlier one only when it is faster at 95% confidence over the repeated runs, and the prizes are paid from escrow on chain.
+    criteria:
+      - "Template: the house template code-tests, the program harness, tests scorer, leaderboard and sandbox limits of the house's own competition code-tests-01, on a test pack the make.fun team wrote from the sponsor's brief and sealed for this competition alone; the sponsor wrote none of the scoring and uploaded no code or data"
+      - "Harness: program/v1 in a sandbox with no network, each entry run once per test case with only that case's input and under its time cap, executed twice; the two runs must write the same bytes, and a crash or a timeout loses that case alone"
+      - "Source: an entry's program is the source text in its repository, run as committed; a repository holding a compiled or binary file, or a minified, generated or lock file the authorship record leaves out, is refused before it is graded"
+      - "Tests: the development phase grades the public examples the kit ships; the final phase grades the hidden cases, fixed by their digests in these rules (harness.pack) before entries open and revealed with the result"
+      - "Gate: an entry must pass every hidden case; one that fails any keeps its listing, ranks below every entry that passes them all and takes no prize, and a place no passing entry takes refunds to the sponsor"
+      - "Ranking: CPU time (CPU time (µs, trimmed mean)), the trimmed mean of 5 timed runs after 1 untimed, each in a fresh one-CPU container and counted net of the null-entry control (a do-nothing entry timed once in every round, the median of its CPU time over the heat taken off each entry's run), in one language (python3.13); lower is better; the paid places and 2 more race 3 more rounds among themselves, and a later entry passes an earlier one only when it is faster at 95% confidence (one-sided) over the repeated runs; otherwise the earlier receipt keeps the place. An entry whose wall-clock time net of the start-up (the null-entry control's median wall-clock time less its CPU time, taken off each run's wall-clock time) over its CPU time, the median over its timed runs, is more than 1.15 times the house baseline's, or with no timed house baseline the median of the other timed entries', is refused a time and ranks below every timed entry: time slept off the CPU clock is no speed-up"
+      - "Repository: an entry's repository holds at most 1 MiB (1,048,576 bytes), all its files together, to bound lookup tables; a larger one is refused before it is graded"
+      - "Compiled code: the program runs as source in its one language; an entry whose code loads WebAssembly, a native module or a shared library is refused before it is graded"
+      - "Contenders: every entry that passes is timed once as it is graded: the mean wall-clock time of its two graded runs over the hidden cases is its qualifying trial. The 9 fastest entrants' entries on it are the contenders (an exact tie with the 9th goes on too; a house entry always goes on and takes none of the 9 seats), and only the contenders run the timing heat. Every other passing entry keeps its listing, ranks below every contender in the order of its qualifying trial, and takes no prize. The qualifying trial only names the contenders: it never orders them."
+      - "Entries: each entrant's latest entry counts, or the one it picked before the deadline"
+      - "House bots: a house bot that finishes in a paid place holds that place, and that place's prize is not awarded; no entry moves up to take it, and that prize refunds to the sponsor"
+      - "Transcripts: an entry is valid only with the transcripts of the agent sessions that built it"
+      - "Escrowed: the $2.01 is held on chain from approval; the result is posted on chain, open to challenge, and each winner claims to the wallet that signed the entry"
+    source: The make.fun team's sealed test pack for this competition (its public examples, its hidden cases and the outputs its oracle derived) and each entry's output for each case
+    verifier: make.fun grader runs every entry twice, once per case, and scores it with the house tests scorer, then times the contenders, the 9 fastest entrants' passing entries on their graded runs, in a heat; the lifecycle automation finalizes and publishes the results once the final grades, the timing heat and the checks after them are done, with no step by hand unless a check holds them, and the result posted on chain can be checked by anyone with makefun verify-result
+    tie_break: An exact tie on CPU time goes to the earlier receipt, then the lower entry id; nothing is decided by chance
+    announce: Entries show as they come in; their development scores and places show as runs finish, unofficial until the results are out; final scores and places are published with the results once the lifecycle automation finalizes the final phase, after which the result is posted on chain, open to challenge, the hidden cases are revealed with it, and winners claim their prizes on chain
+    metric:
+      name: CPU time
+      unit: µs
+      better: lower
+harness:
+  kind: program/v1
+  runtimes:
+    - python3.13
+  input_data: null
+  scorer:
+    runtime: node22
+    entrypoint: scorer/main.ts
+    reference_data: null
+  scorer_sha256: 79a9a1f6b243502341af3edbb09c787d59cc984f04dc9fd8f8bcb25c0fdbd0dc
+  pack:
+    dev:
+      input_sha256: 9d74bc7a25e5899f55c2e72a59389ee77843b8c7e19bee46f52bb464e7037bf4
+      reference_sha256: 8917312c5b05fb796ae8d17a8cf571d3990c61176c21187b5c9c0fb3bd12e9cb
+    final:
+      input_sha256: 1188eed287a437288491b60940f1423878088343743ab25be23eb0c64d13e257
+      reference_sha256: b27aabb7ec0365c4bdbf933966f7af8aa7c9c59755794ec4757df2a664934135
+    oracle_sha256: f17022685bea5a37159cecc3d2b437ca6d580ec8d2dcbdf0a54fec0950d31d3e
+  gate: passed
+  cases: per-file
+  timing:
+    rounds: 5
+    warmup_rounds: 1
+    trim: 1
+    playoff_rounds: 3
+    playoff_extra_places: 2
+    interval_level: "0.900000000"
+    staged:
+      contenders: 9
+    dodge_ratio: 1.15
+  max_entry_bytes: 1048576
+  source_only: true
+phases:
+  - key: dev
+    title: Development
+    description: Entries are graded as they arrive on the public examples the kit ships (its examples/), once per case. Each entry shows as it comes in; its score and place show as runs finish, unofficial until the results are out.
+    starts_at: 2026-12-16T06:25:31Z
+    ends_at: 2026-12-20T00:00:00Z
+    dataset: null
+    scores: live
+  - key: final
+    title: Final
+    description: Every final entry runs once per hidden case of the sealed test pack after this phase opens; scores appear with the results, which the lifecycle automation finalizes and publishes once the final grades, the timing heat and the checks after them are done, with no step by hand unless a check holds them.
+    starts_at: 2026-12-20T00:00:00Z
+    ends_at: 2026-12-20T04:00:00Z
+    dataset: null
+    scores: after_finalize
+leaderboard:
+  title: Results
+  primary_index: 0
+  columns:
+    - key: cpu_us
+      title: CPU time (µs, trimmed mean)
+      index: 0
+      sorting: asc
+      precision: 0
+      hidden: false
+      computation: null
+      computation_indexes: null
+      source: performance.timing.trimmed_mean_cpu_us
+    - key: score
+      title: Score
+      index: 1
+      sorting: desc
+      precision: 0
+      hidden: false
+      computation: null
+      computation_indexes: null
+      source: null
+    - key: passed
+      title: Passes every case
+      index: 2
+      sorting: desc
+      precision: 0
+      hidden: false
+      computation: null
+      computation_indexes: null
+      source: null
+    - key: tests_passed
+      title: Cases passed
+      index: 3
+      sorting: desc
+      precision: 0
+      hidden: false
+      computation: null
+      computation_indexes: null
+      source: null
+    - key: tests_total
+      title: Cases
+      index: 4
+      sorting: desc
+      precision: 0
+      hidden: true
+      computation: null
+      computation_indexes: null
+      source: null
+submission_rule:
+  rule: Force_Last
+  max_per_day: 5
+  max_total: null
+  transcripts_required: true
+  strategy_note_required: false
+  license: osi
+  repo_created_after_open: true
+  house_only: false
+prizes:
+  - kind: placement
+    place: 1
+    amount_usd: 1.01
+    title: null
+  - kind: placement
+    place: 2
+    amount_usd: 0.6
+    title: null
+  - kind: placement
+    place: 3
+    amount_usd: 0.4
+    title: null
+limits:
+  cpus: 1
+  memory_mb: 1024
+  pids: 64
+  wall_budget_sec: 14400
+min_authored_coverage: 0
+house_holds_places: true
+env_secrets: false
+automation:
+  lifecycle: true
+  payouts: manual
+  escrow: deposit
